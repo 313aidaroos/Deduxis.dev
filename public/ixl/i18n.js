@@ -39,13 +39,18 @@
     try { return get ? sessionStorage.getItem(DETECTED_KEY) : sessionStorage.setItem(DETECTED_KEY, value); } catch (e) { return null; }
   }
 
+  var written = typeof WeakMap === "function" ? new WeakMap() : { get: function () {}, set: function () {} };
   var normalize = function (s) { return s.replace(/\s+/g, " ").trim(); };
   function translateNode(node, dict) {
     if (node.nodeType === 3) {
       var raw = node.nodeValue, key = normalize(raw);
+      // Skip text we wrote ourselves, so a translation never re-triggers itself.
+      if (written.get(node) === raw) return;
       if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
         var lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
-        node.nodeValue = lead + dict[key] + trail;
+        var next = lead + dict[key] + trail;
+        if (next !== raw) node.nodeValue = next;
+        written.set(node, next);
       }
       return;
     }
@@ -55,7 +60,7 @@
     if (node.getAttribute("translate") === "no") return;
     for (var a = 0; a < ATTRS.length; a++) {
       var v = node.getAttribute(ATTRS[a]);
-      if (v && Object.prototype.hasOwnProperty.call(dict, normalize(v))) node.setAttribute(ATTRS[a], dict[normalize(v)]);
+      if (v && Object.prototype.hasOwnProperty.call(dict, normalize(v)) && dict[normalize(v)] !== v) node.setAttribute(ATTRS[a], dict[normalize(v)]);
     }
     if (tag === "INPUT" && (node.type === "submit" || node.type === "button") && dict[normalize(node.value || "")]) node.value = dict[normalize(node.value)];
     for (var c = node.firstChild; c; c = c.nextSibling) translateNode(c, dict);
@@ -66,7 +71,7 @@
     doc.dir = RTL.indexOf(locale) >= 0 ? "rtl" : "ltr";
     if (dict) {
       var title = normalize(document.title || "");
-      if (Object.prototype.hasOwnProperty.call(dict, title)) document.title = dict[title];
+      if (Object.prototype.hasOwnProperty.call(dict, title) && dict[title] !== document.title) document.title = dict[title];
       translateNode(document.body, dict);
       if (window.MutationObserver) {
         var busy = false;
@@ -83,7 +88,7 @@
         // Client-side navigation swaps <title> in <head>.
         new MutationObserver(function () {
           var t = normalize(document.title || "");
-          if (Object.prototype.hasOwnProperty.call(dict, t)) document.title = dict[t];
+          if (Object.prototype.hasOwnProperty.call(dict, t) && dict[t] !== document.title) document.title = dict[t];
         }).observe(document.head, { childList: true, subtree: true, characterData: true });
       }
     }
