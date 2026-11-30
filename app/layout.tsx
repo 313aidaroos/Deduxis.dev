@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
+import { IxlHydrated } from "@/components/IxlHydrated";
 
 const description =
   "Turn everyday receipts into organized records you can review, categorize, and export.";
@@ -46,8 +48,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    // /ixl/i18n.js sets lang and dir before React hydrates (saved pick, country, browser, English).
+    <html lang="en" suppressHydrationWarning>
       <body>
+        <Script src="/ixl/i18n.js" strategy="beforeInteractive" />
+        <IxlHydrated />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
