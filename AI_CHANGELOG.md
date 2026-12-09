@@ -105,3 +105,7 @@ Entry format:
 ## 2026-10-20 — Deduxis Lead via cloud agent
 - Changed: `lib/deduxis-cixy.ts` Deduxis product role, the text appended through `cixySystemPrompt`.
 - Why: Cixy on Deduxis needs the Ominixis rename and the family rule that every Ixis site takes card and Ixis, with on-site Ixis top-up through Apixis Wallet. No other persona change. No SVG.
+
+## 2026-12-09 — Grok
+- Changed: Cixy chat (`app/api/chat/route.ts`) now calls `lib/ai/cixy-llm.ts`, which tries Cloudflare Workers AI, Gemini, OpenRouter, Groq, then Anthropic. Missing keys are skipped. 429 and billing errors bench a provider for 60 seconds. Timeouts do not. Wallet, bank, card, trading, and account text stays on Anthropic. Receipt extraction stays on Anthropic because it sends the receipt image. Both AI routes allow 60 seconds. New env names are in `.env.example`. No Vercel env or settings were changed.
+- Why: The shared Anthropic account is out of credit and returns 400 "credit balance is too low". Free providers keep Cixy chat answering.

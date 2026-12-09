@@ -1,6 +1,8 @@
 // Change note (Claude, Sep 2026): Paid AI extraction needs a seat, is rate limited, and stops at the 200-receipt monthly cap. See docs/LAUNCH_NOTES.md.
+// Vision stays on Anthropic. Receipt images can contain card and account data, so they are not sent to the free text providers.
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { parseModelJson } from "@/lib/ai/cixy-llm";
 import { receiptImage } from "@/lib/receipt-validation";
 import { guard } from "@/lib/guard";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
@@ -28,6 +30,8 @@ Rules:
 - Suggest a business category based on merchant/items
 - Keep line items concise
 - Return valid JSON only`;
+
+export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
   // Extraction is the paid Receipt Intelligence feature: seat holders only.
@@ -112,10 +116,7 @@ export async function POST(req: NextRequest) {
       throw new Error("No text response from vision model");
     }
 
-    // Parse the JSON response
-    const extracted = JSON.parse(
-      textContent.text.trim().replace(/^```(?:json)?\s*|\s*```$/g, ""),
-    );
+    const extracted = parseModelJson(textContent.text);
 
     return NextResponse.json(extracted);
   } catch (error) {
