@@ -19,7 +19,7 @@ test("Deduxis Cixy role has no religious guidance", () => {
   assert.doesNotMatch(`${role}\n${route}`, /halal|haram|riba|islamic|muslim|salam|ramadan|prayer/i);
   assert.match(role, /NOT a CPA/);
   assert.match(role, /cixySystemPrompt/);
-  assert.match(role, /January 1, 2027/);
+  assert.match(role, /Q2 2027/);
   assert.match(role, /section of Deduxis/);
   assert.match(route, /DEDUXIS_CIXY_SYSTEM/);
 });
