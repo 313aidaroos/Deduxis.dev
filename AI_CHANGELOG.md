@@ -109,3 +109,7 @@ Entry format:
 ## 2026-12-09 — Grok
 - Changed: Cixy chat (`app/api/chat/route.ts`) now calls `lib/ai/cixy-llm.ts`, which tries Cloudflare Workers AI, Gemini, OpenRouter, Groq, then Anthropic. Missing keys are skipped. 429 and billing errors bench a provider for 60 seconds. Timeouts do not. Wallet, bank, card, trading, and account text stays on Anthropic. Receipt extraction stays on Anthropic because it sends the receipt image. Both AI routes allow 60 seconds. New env names are in `.env.example`. No Vercel env or settings were changed.
 - Why: The shared Anthropic account is out of credit and returns 400 "credit balance is too low". Free providers keep Cixy chat answering.
+
+## 2026-12-19 — Claude (Claude Code): launch moved to Q2 2027
+- Changed: Moved the planned public launch date from January 1, 2027 to Q2 2027 in notes, docs and visitor copy. Changelogs and dated logs were left as history. Also moved the marketing start Cixy quotes to March 1, 2027 (a default one month before Q2) and updated the Cixy test.
+- Why: Awad moved every IXIS company's launch to Q2 2027 on 2026-12-19. Branch claude/launch-q2-2027; not merged, merge is Awad's call.
