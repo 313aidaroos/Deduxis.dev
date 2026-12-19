@@ -84,7 +84,7 @@ export default async function PurchasesPage({
           <h1>Purchases.</h1>
           <p>
             Every card payment and every Ixis payment gets a receipt and a
-            ledger entry. Deduxis is in beta ahead of the January 1, 2027
+            ledger entry. Deduxis is in beta ahead of the Q2 2027
             launch.
           </p>
         </div>

@@ -28,7 +28,7 @@ export default function Pricing() {
           Business is $30 a month. Recover is a free scan, then 25% of money
           recovered. Monitor is $100 a month, and Monitor subscribers pay a 15%
           success fee instead of 25%. Monthly plans renew each month. Enterprise
-          is contact sales. Deduxis is in beta. The public launch is January 1, 2027.
+          is contact sales. Deduxis is in beta. The public launch is planned for Q2 2027.
           The free scan does not charge a card.{" "}
           <Link href="/account/purchases">Purchase receipts</Link> are saved with
           every card or Ixis payment.

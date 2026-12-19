@@ -20,7 +20,7 @@ test("locked pricing is shown and the old Recover wallet prices are gone", () =>
   }
   assert.match(header, /href="\/recover"/);
   assert.match(pricing, /does not charge a card/);
-  assert.match(pricing, /January 1, 2027/);
+  assert.match(pricing, /Q2 2027/);
   assert.doesNotMatch(pricing, /handleRedeem|\/api\/redeem/);
 });
 
