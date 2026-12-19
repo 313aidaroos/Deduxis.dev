@@ -1,6 +1,6 @@
 # Deduxis launch readiness
 
-_2026-10-14. Public launch **Q2 2027**. Marketing starts **2026-12-01**. The product is in beta. This file is the launch list. Older notes in `docs/LAUNCH_NOTES.md` stay as history._
+_2026-10-14. Public launch **Q2 2027**. Marketing starts **2027-03-01** (default chosen 2026-12-19 to fit the Q2 launch; Awad can change it). The product is in beta. This file is the launch list. Older notes in `docs/LAUNCH_NOTES.md` stay as history._
 
 Reviewed: `main` (includes merged PR #32, Recover, and merged PR #33, the Instagram footer). Open draft PR #31 is the Orbit handoff. This branch keeps the footer and does not merge or deploy anything.
 
@@ -14,7 +14,7 @@ Reviewed: `main` (includes merged PR #32, Recover, and merged PR #33, the Instag
 - **Card checkout (this branch).** Stripe Checkout, subscription mode, one Price id per plan from the environment. Metadata `product=deduxis` on the session and the subscription. The webhook ignores any other product on the shared Apixis Dev LLC account. No `payment_method_types`. Stripe Tax is off.
 - **Purchase records (this branch).** A paid card invoice and a successful Ixis redeem each write one `purchase_ledger` row and one `purchase_receipts` row. The same Stripe invoice cannot be written twice. Refunds, disputes, and early-fraud warnings update the ledger row when the charge id is known. `/account/purchases` lists them. The success page does not mark a card payment as finished; the webhook does.
 - **Seats.** Personal caps receipts at 100 a month. Business is unlimited. The old Wallet key `deduxis.receipts.monthly` still opens a seat at the old 200 cap and is not sold. An active card subscription for Personal or Business counts as a seat. Monitor does not include the receipt seat.
-- **Cixy.** The Deduxis role is appended through the shared kit `cixySystemPrompt` in `lib/apixis-cixy.ts`. No second brain, no religious greeting. If asked, she says the public launch is planned for Q2 2027 and marketing starts December 1, 2026, and that Recover is Deduxis (Recovra / Recovix folded in, same theme). She quotes only the locked prices.
+- **Cixy.** The Deduxis role is appended through the shared kit `cixySystemPrompt` in `lib/apixis-cixy.ts`. No second brain, no religious greeting. If asked, she says the public launch is planned for Q2 2027 and marketing starts March 1, 2027, and that Recover is Deduxis (Recovra / Recovix folded in, same theme). She quotes only the locked prices.
 - **Safety in this branch.** Checkout and Ixis redeem refuse to charge when the Stripe price, the Wallet key, or the purchase tables are missing. No email is sent by the new billing code. Secrets are env vars only and are not printed.
 
 ## Left — needs the owner
